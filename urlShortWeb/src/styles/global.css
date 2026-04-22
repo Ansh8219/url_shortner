@@ -1,0 +1,103 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+}
+
+html {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  scroll-behavior: smooth;
+}
+
+html.dark {
+  color-scheme: dark;
+}
+
+body {
+  background-color: #ffffff;
+  color: #111111;
+  font-family: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  min-height: 100vh;
+  overflow-x: clip;
+}
+
+html.dark body {
+  background-color: #000000;
+  color: #fafafa;
+}
+
+.card {
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+}
+
+html.dark .card {
+  background: #000000;
+  border-color: #262626;
+}
+
+.button-primary {
+  background: #111111;
+  color: #ffffff;
+  transition:
+    opacity 0.2s ease,
+    transform 0.2s ease;
+}
+
+.button-primary:hover:not(:disabled) {
+  opacity: 0.92;
+}
+
+html.dark .button-primary {
+  background: #fafafa;
+  color: #000000;
+}
+
+html.dark .button-primary:hover:not(:disabled) {
+  opacity: 0.88;
+}
+
+.button-primary:disabled {
+  opacity: 0.45;
+  pointer-events: none;
+}
+
+/* Landing: infinite brand strip (translate -50% = one copy of duplicated list) */
+@keyframes marquee-brands {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.brand-marquee-mask {
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent,
+    #000 4%,
+    #000 96%,
+    transparent
+  );
+  mask-image: linear-gradient(to right, transparent, #000 4%, #000 96%, transparent);
+}
+
+.brand-marquee-track {
+  animation: marquee-brands 55s linear infinite;
+}
+
+.brand-marquee-outer:hover .brand-marquee-track {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .brand-marquee-track {
+    animation: none;
+  }
+}

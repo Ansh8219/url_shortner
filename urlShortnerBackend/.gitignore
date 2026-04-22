@@ -1,0 +1,6 @@
+.venv/
+**pycache**/
+*.pyc
+.env
+alembic/versions/*
+.DS_Store
